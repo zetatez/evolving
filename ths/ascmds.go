@@ -7,7 +7,7 @@ import (
 )
 
 func Run(script string) (string, error) {
-	cmd := exec.Command("/usr/bin/osascript", "-e", script)
+	cmd := exec.Command("/bin/sh", "-c", script)
 	output, err := cmd.Output()
 	if err != nil {
 		if exitErr, ok := err.(*exec.ExitError); ok {
